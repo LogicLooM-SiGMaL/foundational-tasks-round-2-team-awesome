@@ -21,4 +21,16 @@ SELECT s.ship_name, r.start_location, r.end_location, r.distance_km
 FROM routes r  
 JOIN ships s ON r.ship_id = s.ship_id;  
 
-## Activity 
+## Activity 6  
+SELECT rank, COUNT(*) AS number_of_pirates  
+FROM crew  
+GROUP BY rank;  
+
+## Activity 7  
+SELECT m.map_name, m.treasure_location  
+FROM ships s  
+JOIN routes r ON s.ship_id = r.ship_id  
+JOIN maps m ON r.end_location = m.treasure_location  
+WHERE s.ship_name = 'The Black Pearl';  
+
+
