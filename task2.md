@@ -33,4 +33,10 @@ JOIN routes r ON s.ship_id = r.ship_id
 JOIN maps m ON r.end_location = m.treasure_location  
 WHERE s.ship_name = 'The Black Pearl';  
 
-
+## Activity 8  
+SELECT s.ship_name, COUNT(c.crew_id) AS crew_count  
+FROM ships s  
+JOIN crew c ON s.ship_id = c.ship_id  
+GROUP BY s.ship_name  
+ORDER BY crew_count DESC  
+LIMIT 1;  
